@@ -22,6 +22,33 @@ return.
 7. Stops what it started, and ends with what landed, what is held, the tokens spent, a testing
    checklist and undo steps.
 
+## How a run flows
+
+```mermaid
+flowchart TD
+    A(["You say overnight and name the work"]) --> B["Read every item and test the setup"]
+    B --> C["One message: blockers, questions and the plan"]
+    C --> D{"Anything waiting on you?"}
+    D -- "Yes" --> E["You answer and clear the blockers"]
+    E --> F(["You leave"])
+    D -- "No" --> F
+    F --> G["Take the next item"]
+    G --> H["Build it in its own worktree and run the checks"]
+    H --> I["A separate agent reviews the code"]
+    I --> J["Test it in the browser"]
+    J --> K{"Passed?"}
+    K -- "No, first time" --> L["One fix round"]
+    L --> H
+    K -- "Still failing" --> M["Hold it for you"]
+    K -- "Yes" --> N["Commit and land it: pull request, push or branch"]
+    N --> O["Update the ticket and the report"]
+    M --> P{"Work, time and tokens left?"}
+    O --> P
+    P -- "Yes" --> G
+    P -- "No" --> Q["Clean up"]
+    Q --> R(["You return to a report, testing steps and undo steps"])
+```
+
 ## Landing modes
 
 | Mode | What happens to finished work |
